@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة أرباح يوتيوب التقديرية | YouTube Earnings Calculator</title>
+<meta name="description" content="حاسبة مجانية لتقدير أرباح يوتيوب بنطاقات RPM قابلة للتعديل حسب بلد الجمهور ومجال القناة. Free YouTube earnings estimator with adjustable RPM ranges by audience country and niche. النتائج تقديرية وغير مضمونة.">
+<meta name="keywords" content="حاسبة أرباح يوتيوب, أرباح يوتيوب, RPM يوتيوب, تقدير دخل يوتيوب, YouTube earnings calculator, YouTube RPM calculator, YouTube revenue estimator">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#17202b;--muted:#5b6b7c;--accent:#c81e1e;--accent2:#8f1212;--line:#e3e8ef;--ok:#0f766e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;padding:20px 0 8px}h1{font-size:1.9rem;margin:.2em 0}.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 4px 18px rgba(20,30,45,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:4px}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.hint{font-size:.85rem;color:var(--muted)}
+button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--accent2)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}@media(max-width:640px){.results{grid-template-columns:1fr}}
+.box{background:#fdf2f2;border:1px solid #f3d5d5;border-radius:12px;padding:14px;text-align:center}
+.box b{display:block;font-size:1.25rem;color:var(--accent2);direction:ltr}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px;margin-top:16px;font-size:.95rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>حاسبة أرباح يوتيوب التقديرية</h1>
+<p class="sub">قدّر دخل قناتك من المشاهدات ونطاق RPM — حسب بلد الجمهور ومجال المحتوى</p>
+</header>
+
+<section class="card">
+<div class="grid">
+<div>
+<label for="views">المشاهدات الشهرية</label>
+<input id="views" type="number" min="0" step="1000" value="100000">
+</div>
+<div>
+<label for="country">بلد جمهورك الأساسي</label>
+<select id="country">
+<option value="egypt">مصر</option>
+<option value="saudi">السعودية</option>
+<option value="uae">الإمارات</option>
+<option value="morocco">المغرب</option>
+<option value="usa">أمريكا</option>
+<option value="uk">بريطانيا</option>
+<option value="custom">مخصص (أدخل RPM بنفسك)</option>
+</select>
+</div>
+<div>
+<label for="niche">مجال القناة</label>
+<select id="niche">
+<option value="1">ترفيه عام</option>
+<option value="1.4">تعليم وشروحات</option>
+<option value="1.8">تقنية</option>
+<option value="2.4">مال وأعمال</option>
+<option value="0.8">ألعاب</option>
+<option value="0.6">محتوى أطفال</option>
+</select>
+<p class="hint">المجال يعدّل نطاق RPM الأساسي للبلد — ويمكنك تغيير الأرقام يدويًا بعدها.</p>
+</div>
+<div>
+<label for="currency">العملة المعروضة</label>
+<select id="currency">
+<option value="USD">دولار أمريكي (USD)</option>
+<option value="EGP">جنيه مصري (EGP)</option>
+<option value="SAR">ريال سعودي (SAR)</option>
+<option value="AED">درهم إماراتي (AED)</option>
+</select>
+</div>
+<div>
+<label for="rpmLow">RPM الأدنى (بالدولار لكل 1000 مشاهدة)</label>
+<input id="rpmLow" type="number" min="0" step="0.1" value="0.5">
+</div>
+<div>
+<label for="rpmHigh">RPM الأعلى (بالدولار لكل 1000 مشاهدة)</label>
+<input id="rpmHigh" type="number" min="0" step="0.1" value="1.5">
+</div>
+<div>
+<label for="rate">سعر تحويل الدولار لعملتك</label>
+<input id="rate" type="number" min="0" step="0.01" value="1">
+<p class="hint">اتركه 1 لو العملة دولار. غيّره يدويًا حسب سعر اليوم — الأداة لا تجلب أسعارًا حية.</p>
+</div>
+</div>
+<button id="calc" type="button">احسب التقدير</button>
+
+<div class="results" id="results" aria-live="polite">
+<div class="box">شهريًا (نطاق)<b id="monthly">—</b></div>
+<div class="box">يوميًا تقريبًا<b id="daily">—</b></div>
+<div class="box">سنويًا لو استمر نفس المعدل<b id="yearly">—</b></div>
+</div>
+
+<div class="warn">
+<strong>تنبيه مهم:</strong> هذه الأرقام <strong>تقديرية وغير مضمونة</strong> إطلاقًا. الـRPM الحقيقي يتغير حسب بلد كل مشاهد، والموسم، ونوع الإعلانات، ومدة المشاهدة، وسياسات يوتيوب. النطاقات الافتراضية هنا أمثلة تقريبية قابلة للتعديل وليست بيانات رسمية من يوتيوب. الرقم الأدق لقناتك موجود في YouTube Studio ← الإحصاءات ← الإيرادات (RPM الفعلي لقناتك).
+</div>
+</section>
+
+<section class="card">
+<h2>ما هو الـRPM؟</h2>
+<p>الـRPM هو ما تكسبه فعليًا عن كل 1000 مشاهدة على قناتك بعد حصة يوتيوب، ويشمل إيرادات الإعلانات ومصادر أخرى مثل العضويات وSuper Chat إن وُجدت. لهذا نستخدمه هنا بدل CPM (سعر المعلن) لأنه أقرب لما يصل إليك.</p>
+<p>المعادلة ببساطة: (المشاهدات ÷ 1000) × RPM = الدخل التقديري.</p>
+</section>
+
+<footer>أداة مجانية لصناع المحتوى — لا تجمع أي بيانات، وكل الحساب يتم داخل متصفحك.</footer>
+</div>
+
+<script>
+"use strict";
+// نطاقات RPM افتراضية تقريبية (دولار/1000 مشاهدة) لجمهور ترفيهي عام — قابلة للتعديل
+var COUNTRY_RPM = {
+  egypt:   [0.5, 1.5],
+  saudi:   [2.0, 5.0],
+  uae:     [2.5, 6.0],
+  morocco: [0.6, 1.8],
+  usa:     [8.0, 20.0],
+  uk:      [6.0, 15.0]
+};
+var RATES = { USD: 1, EGP: 48, SAR: 3.75, AED: 3.67 }; // قيم بداية فقط، عدّلها يدويًا
+
+function fmt(n, cur) {
+  return n.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + cur;
+}
+
+function applyPreset() {
+  var country = document.getElementById("country").value;
+  if (country === "custom") return;
+  var base = COUNTRY_RPM[country];
+  var mult = parseFloat(document.getElementById("niche").value) || 1;
+  document.getElementById("rpmLow").value = (base[0] * mult).toFixed(2);
+  document.getElementById("rpmHigh").value = (base[1] * mult).toFixed(2);
+}
+
+function calculate() {
+  var views = Math.max(0, parseFloat(document.getElementById("views").value) || 0);
+  var low = Math.max(0, parseFloat(document.getElementById("rpmLow").value) || 0);
+  var high = Math.max(low, parseFloat(document.getElementById("rpmHigh").value) || 0);
+  var rate = Math.max(0, parseFloat(document.getElementById("rate").value) || 0);
+  var cur = document.getElementById("currency").value;
+
+  var mLow = (views / 1000) * low * rate;
+  var mHigh = (views / 1000) * high * rate;
+
+  document.getElementById("monthly").textContent = fmt(mLow, cur) + " – " + fmt(mHigh, cur);
+  document.getElementById("daily").textContent = fmt(mLow / 30, cur) + " – " + fmt(mHigh / 30, cur);
+  document.getElementById("yearly").textContent = fmt(mLow * 12, cur) + " – " + fmt(mHigh * 12, cur);
+}
+
+document.getElementById("country").addEventListener("change", function () { applyPreset(); calculate(); });
+document.getElementById("niche").addEventListener("change", function () { applyPreset(); calculate(); });
+document.getElementById("currency").addEventListener("change", function () {
+  document.getElementById("rate").value = RATES[this.value] || 1;
+  calculate();
+});
+document.getElementById("calc").addEventListener("click", calculate);
+["views", "rpmLow", "rpmHigh", "rate"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", calculate);
+});
+applyPreset();
+calculate();
+</script>
+</body>
+</html>
